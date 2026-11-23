@@ -9,6 +9,11 @@ export const metadata = {
   title: 'Md. Shahedur Rahman (Shohagh) | International Sales & Client Success',
   description:
     'International sales professional: client communication, requirement scoping, proposals and deal closing, supported by n8n automation and video content.',
+  openGraph: {
+    title: 'Md. Shahedur Rahman (Shohagh) | International Sales & Client Success',
+    description: 'Client communication, proposals and deal closing, supported by n8n automation and video content.',
+    type: 'website',
+  },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1 };

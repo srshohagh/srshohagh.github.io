@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-export default function CountUp({ to = 30, prefix = '$', suffix = 'K+' }) {
+export default function CountUp({ to = 30, prefix = '', suffix = '', duration = 1400 }) {
   const ref = useRef(null);
   const [n, setN] = useState(to);
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function CountUp({ to = 30, prefix = '$', suffix = 'K+' }) {
       io.disconnect();
       const t0 = performance.now();
       const tick = (t) => {
-        const f = Math.min(1, (t - t0) / 1400);
+        const f = Math.min(1, (t - t0) / duration);
         setN(Math.round(to * (1 - Math.pow(1 - f, 3))));
         if (f < 1) raf = requestAnimationFrame(tick);
       };
@@ -20,6 +20,6 @@ export default function CountUp({ to = 30, prefix = '$', suffix = 'K+' }) {
     });
     io.observe(ref.current);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [to]);
-  return <span ref={ref}>{prefix}{n}{suffix}</span>;
+  }, [to, duration]);
+  return <span ref={ref}>{prefix}{n.toLocaleString('en-US')}{suffix}</span>;
 }

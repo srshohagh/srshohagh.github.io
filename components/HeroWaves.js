@@ -45,7 +45,7 @@ export default function HeroWaves() {
             x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.strokeStyle = `rgba(${r.rgb},${(0.08 + 0.4 * edge) * r.a})`;
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.6;
           ctx.stroke();
         }
       }

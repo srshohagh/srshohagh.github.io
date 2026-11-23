@@ -1,10 +1,3 @@
-export const stats = [
-  { v: '$11,273', l: 'total sales from 33 orders' },
-  { v: '$10,289', l: 'delivered across 30 orders' },
-  { v: '$30,305', l: 'total project value handled' },
-  { v: '100%', l: 'Fiverr response rate' },
-];
-
 export const jobs = [
   { t: 'Executive, Sales: Softvence Agency', m: 'Feb 2026 to present · Mohakhali, Dhaka', d: 'Talk with international clients, understand their needs, lock core features, write proposals (scope, deliverables, timeline, pricing), send custom offers, close deals on Fiverr Zoom and keep every query organised in Odoo.' },
   { t: 'International Telemarketing Agent: Sales Squad Call Center', m: 'Nov 2025 to Feb 2026', d: 'Served US-based clients by phone, building the habit of clear, confident communication under targets.' },
@@ -14,13 +7,27 @@ export const jobs = [
   { t: 'Content Manager: Chitro Multimedia and Studio', m: 'Mar 2020 to Sep 2021 · Mirpur-1, Dhaka', d: 'Shot live music videos, made short-form videos and reels, edited rough cuts and handled clients for video and image editing.' },
 ];
 
+export const stats = [
+  { v: 11273, prefix: '$', l: 'total sales from 33 orders' },
+  { v: 10289, prefix: '$', l: 'delivered across 30 orders' },
+  { v: 30305, prefix: '$', l: 'total project value handled' },
+];
+
+// Sequenced as a delivery journey: understand, build (4 services), close.
 export const services = [
-  { t: 'Understand the need', i: 'chat', d: 'I reply within minutes, ask the right questions and lock the core features before any work starts.' },
-  { t: 'Clear proposals', i: 'doc', d: 'Project summary, scope of work, deliverables, timeline and pricing in one easy document.' },
-  { t: 'Close and follow up', i: 'check', d: 'Zoom calls, custom offers and professional follow-ups that keep the conversation moving.' },
-  { t: 'AI automation with n8n', i: 'flow', d: 'I build and hand over n8n workflows that save clients hours, such as inquiry sorting, Google Sheets logging and Telegram alerts.' },
-  { t: 'Web development', i: 'window', d: 'I scope and manage custom websites and web applications, from requirements and a fixed-scope proposal through to delivery.' },
-  { t: 'Mobile app development', i: 'phone', d: 'I scope and manage Android and iOS apps, with features, timeline, pricing and milestones agreed before work begins.' },
+  { t: 'Understand the need', i: 'chat', d: 'Requirements gathered through short, focused calls and written briefs, with replies within minutes. Core features are identified and locked before any work starts.' },
+  { t: 'Web app and website with AI integration', i: 'window', d: 'Custom websites and web applications with AI built in, such as chatbots, workflow automation and AI-assisted features, scoped from requirements through to delivery.' },
+  { t: 'CMS website', i: 'grid', tag: 'WordPress · Kajabi · Wix · Shopify · Framer · Squarespace', d: 'Business websites, online stores and course platforms on the leading CMS and website builders, with scope, timeline and pricing agreed upfront.' },
+  { t: 'SaaS platform with app', i: 'phone', d: 'End-to-end SaaS products with a web dashboard and a companion Android and iOS app, planned in milestones from feature scoping to launch.' },
+  { t: 'AI automation', i: 'flow', d: 'Workflow automation with n8n and AI: inquiry sorting, Google Sheets logging, Telegram and email alerts, CRM updates and draft replies, delivered with a clear handover.' },
+  { t: 'Close and follow up', i: 'check', d: 'Zoom calls, custom offers and professional follow-ups that keep the conversation moving until the order is confirmed.' },
+];
+
+export const strategy = [
+  { t: 'Respond fast', d: 'Replies within minutes keep momentum and trust from the very first message.' },
+  { t: 'Scope clearly', d: 'Core features, deliverables, timeline and price are agreed before work begins.' },
+  { t: 'Follow up consistently', d: 'Structured follow-ups and CRM records keep every inquiry moving.' },
+  { t: 'Automate the repetitive', d: 'n8n workflows handle sorting, logging and alerts so more time goes to clients.' },
 ];
 
 export const creative = [
