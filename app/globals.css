@@ -1478,3 +1478,61 @@ main section::before {
   -webkit-text-fill-color: #7897C0 !important;
   text-shadow: 0 0 22px rgba(65,96,143,.22);
 }
+
+
+/* Restore the floating animated message envelope in the contact section. */
+#contact .animslot {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  flex: 1 1 220px;
+  min-height: 230px;
+  margin-top: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 50% 52%, rgba(92,120,156,.16), transparent 62%);
+}
+#contact .animslot::before {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: min(230px, 62%);
+  height: 142px;
+  border: 1px solid rgba(175,193,214,.62);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(96,125,159,.30), rgba(10,16,26,.98)),
+    linear-gradient(135deg, transparent 49.5%, rgba(220,230,241,.58) 50%, transparent 50.8%);
+  box-shadow: 0 18px 42px rgba(0,0,0,.42), 0 0 34px rgba(96,125,159,.22), inset 0 1px 0 rgba(240,244,249,.2);
+  transform: rotate(-5deg);
+  animation: contact-message-float 4.2s ease-in-out infinite;
+}
+#contact .animslot::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 70px);
+  left: 50%;
+  width: min(230px, 62%);
+  height: 82px;
+  transform: translateX(-50%) rotate(-5deg);
+  transform-origin: top center;
+  clip-path: polygon(0 0,100% 0,50% 82%);
+  background: linear-gradient(160deg, rgba(175,193,214,.88), rgba(96,125,159,.5));
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.22));
+  animation: contact-message-flap 4.2s ease-in-out infinite;
+}
+@keyframes contact-message-float {
+  0%,100% { transform: translateY(4px) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(-2deg); }
+}
+@keyframes contact-message-flap {
+  0%,100% { transform: translateX(-50%) rotate(-5deg) scaleY(1); }
+  50% { transform: translateX(-50%) rotate(-2deg) scaleY(.88); }
+}
+@media (max-width: 820px) {
+  #contact .animslot { min-height: 190px; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .animslot::before, #contact .animslot::after { animation: none !important; }
+}
