@@ -1,6 +1,5 @@
-import NetworkBackground from '../components/NetworkBackground';
-import HeroWaves from '../components/HeroWaves';
 import GlowEffects from '../components/GlowEffects';
+import Photo from '../components/Photo';
 import CountUp from '../components/CountUp';
 import Nav from '../components/Nav';
 import ContactForm from '../components/ContactForm';
@@ -24,16 +23,13 @@ const SH = ({ n, i, eyebrow, title, sub }) => (
 export default function Home() {
   return (
     <>
-      <NetworkBackground />
       <GlowEffects />
       <Nav />
 
       <header
         className="top"
         id="top"
-        style={{ '--hero-image': `url("${base}/hero-background.webp.png")` }}
       >
-        <HeroWaves />
         <div className="wrap hero">
           <div className="g hero-main">
             <span className="chip">International sales · Automation · Video</span>
@@ -44,6 +40,9 @@ export default function Home() {
               video content production.
             </p>
             <a className="btn pill" href="#contact">Work with me <span className="arr"><Ico n="arrow" /></span></a>
+          </div>
+          <div className="g hero-photo">
+            <Photo src={`${base}/hero-background.webp.png`} alt="Portrait of Md. Shahedur Rahman" />
           </div>
           <div className="tiles">
             <div className="g tile"><span className="ic"><Ico n="chat" /></span><div><b>Client communication</b><span>Fast replies, clear requirements</span></div></div>
