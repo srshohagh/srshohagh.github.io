@@ -1,5 +1,4 @@
 import NetworkBackground from '../components/NetworkBackground';
-import Photo from '../components/Photo';
 import HeroWaves from '../components/HeroWaves';
 import GlowEffects from '../components/GlowEffects';
 import CountUp from '../components/CountUp';
@@ -29,7 +28,11 @@ export default function Home() {
       <GlowEffects />
       <Nav />
 
-      <header className="top" id="top">
+      <header
+        className="top"
+        id="top"
+        style={{ '--hero-image': `url("${base}/hero-background.webp.png")` }}
+      >
         <HeroWaves />
         <div className="wrap hero">
           <div className="g hero-main">
@@ -41,9 +44,6 @@ export default function Home() {
               video content production.
             </p>
             <a className="btn pill" href="#contact">Work with me <span className="arr"><Ico n="arrow" /></span></a>
-          </div>
-          <div className="g hero-photo">
-            <Photo src={`${base}/hero-portrait.webp`} alt="Portrait of Md. Shahedur Rahman" />
           </div>
           <div className="tiles">
             <div className="g tile"><span className="ic"><Ico n="chat" /></span><div><b>Client communication</b><span>Fast replies, clear requirements</span></div></div>
