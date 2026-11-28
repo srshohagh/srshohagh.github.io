@@ -28,7 +28,7 @@ export default function ServiceCarousel({ items }) {
     const ro = new ResizeObserver(measure); ro.observe(v);
     const io = new IntersectionObserver(([e]) => { seen.current = e.isIntersecting; }, { threshold: 0.25 }); io.observe(v);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = still ? null : setInterval(() => { if (!hold.current && seen.current) next(1); }, 4200);
+    const timer = still ? null : setInterval(() => { if (!hold.current && seen.current) next(1); }, 2400);
     return () => { v.removeEventListener('scroll', onScroll); ro.disconnect(); io.disconnect(); clearInterval(timer); cancelAnimationFrame(raf); };
   }, [items.length, geo, current, next]);
 
