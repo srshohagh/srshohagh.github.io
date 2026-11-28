@@ -907,3 +907,35 @@ footer { color: rgba(226,234,244,.65); }
   header.top .hero-photo { height:105vw; min-height:280px; }
   header.top .hero-main p { font-size:14px; }
 }
+
+
+/* HERO PORTRAIT LAYERING FIX: keep the full portrait above any decorative waves */
+header.top { isolation: isolate; }
+header.top .hero { position: relative; z-index: 2; }
+header.top .hero-main { position: relative; z-index: 3; }
+header.top .hero-photo {
+  position: relative !important;
+  z-index: 5 !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+header.top .hero-photo::before,
+header.top .hero-photo::after { z-index: 0 !important; pointer-events: none; }
+header.top .hero-photo .portrait {
+  position: relative !important;
+  z-index: 6 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+header.top > .waves,
+header.top .waves,
+header.top canvas {
+  z-index: 0 !important;
+}
