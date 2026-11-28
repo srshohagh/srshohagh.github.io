@@ -1536,3 +1536,172 @@ main section::before {
 @media (prefers-reduced-motion: reduce) {
   #contact .animslot::before, #contact .animslot::after { animation: none !important; }
 }
+
+
+/* =========================================
+   CONTACT + AI ASSISTANT — DEEP CHARCOAL FINISH
+   Keep the animated envelope and contact mail icon visible,
+   while bringing both forms into the same near-black palette.
+   ========================================= */
+#contact .sh2 .eyebrow .ic {
+  color: #DCE8F7 !important;
+  background: linear-gradient(145deg, #111B2A, #070B12) !important;
+  border: 1px solid rgba(157,180,208,.38) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.38), inset 0 1px 0 rgba(220,232,247,.08);
+}
+#contact .sh2 .eyebrow .ic svg { filter: drop-shadow(0 0 7px rgba(157,180,208,.28)); }
+#contact .contactinfo h3 { color: #F2F6FC; }
+#contact .animslot {
+  background: radial-gradient(circle at 50% 52%, rgba(92,120,156,.12), transparent 64%) !important;
+}
+#contact .animslot::before {
+  border-color: rgba(157,180,208,.62) !important;
+  background:
+    linear-gradient(145deg, rgba(30,43,61,.96), rgba(5,9,16,.99)),
+    linear-gradient(135deg, transparent 49.5%, rgba(220,230,241,.58) 50%, transparent 50.8%) !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.58), 0 0 34px rgba(92,120,156,.17), inset 0 1px 0 rgba(240,244,249,.12) !important;
+}
+#contact .animslot::after {
+  background: linear-gradient(160deg, rgba(157,180,208,.86), rgba(39,56,78,.78)) !important;
+}
+
+/* Contact form: charcoal-black card, fields and icon stamp. */
+#contact .mailcard {
+  background: linear-gradient(155deg, #111A28, #05080E) !important;
+  border: 1px solid rgba(157,180,208,.24);
+  box-shadow: 0 28px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(220,232,247,.055) !important;
+}
+#contact .mailcard::after {
+  background: linear-gradient(155deg, #111A28, #05080E) !important;
+}
+#contact .mailcard::before {
+  background: conic-gradient(from 0deg, transparent 0 65%, rgba(92,120,156,.48) 80%, #AFC1D6 90%, transparent 98%) !important;
+}
+#contact .mailcard .flap {
+  background: linear-gradient(180deg, rgba(157,180,208,.13), transparent) !important;
+}
+#contact .mailcard .stamp {
+  color: #DCE8F7 !important;
+  background: linear-gradient(145deg, #1A2637, #080D15) !important;
+  border-color: rgba(157,180,208,.58) !important;
+  box-shadow: 0 0 22px rgba(92,120,156,.20), inset 0 1px 0 rgba(220,232,247,.08) !important;
+}
+#contact .mailcard h3 { color: #F2F6FC; }
+#contact .mailcard h3::after { background: linear-gradient(90deg, #DCE8F7, #607D9F) !important; }
+#contact .mailcard .field > input,
+#contact .mailcard .field > textarea {
+  color: #F3F6FB !important;
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.24) !important;
+}
+#contact .mailcard .field > input:focus,
+#contact .mailcard .field > textarea:focus {
+  background: #0D1521 !important;
+  border-color: #7892B2 !important;
+  box-shadow: 0 0 0 3px rgba(92,120,156,.18), 0 0 22px rgba(92,120,156,.14) !important;
+}
+#contact .mailcard .field > label,
+#contact .mailcard .hint,
+#contact .mailcard .formnote { color: rgba(220,232,247,.68) !important; }
+#contact .mailcard .field > input:focus + label,
+#contact .mailcard .field > input:not(:placeholder-shown) + label,
+#contact .mailcard .field > textarea:focus + label,
+#contact .mailcard .field > textarea:not(:placeholder-shown) + label { color: #C7D6E8 !important; }
+#contact .mailcard .via {
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.22) !important;
+}
+#contact .mailcard .via .thumb {
+  background: linear-gradient(135deg, #176B43, #218653) !important;
+  box-shadow: 0 0 16px rgba(33,134,83,.28) !important;
+}
+#contact .mailcard .via.email .thumb {
+  background: linear-gradient(135deg, #81352F, #A94740) !important;
+  box-shadow: 0 0 16px rgba(169,71,64,.25) !important;
+}
+#contact .mailcard .send.em {
+  background: linear-gradient(135deg, #71332F, #9A403A) !important;
+}
+#contact .mailcard .status { color: #DCE8F7 !important; }
+
+/* AI assistant: near-black chat surface, message bubbles and composer. */
+.aibtn {
+  background: radial-gradient(circle at 50% 38%, #26364D, #101827 64%, #05080E) !important;
+  border-color: rgba(157,180,208,.48) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.72), 0 0 26px rgba(92,120,156,.22) !important;
+}
+.aibtn::before { border-color: rgba(157,180,208,.48) !important; }
+.aiglow {
+  background: conic-gradient(from 0deg, transparent 0 58%, rgba(157,180,208,.78) 80%, #DCE8F7 92%, transparent 100%) !important;
+}
+.aitip {
+  color: #F3F6FB !important;
+  background: linear-gradient(145deg, #111A28, #05080E) !important;
+  border-color: rgba(157,180,208,.28) !important;
+}
+.aichat {
+  color: #F3F6FB !important;
+  background: linear-gradient(155deg, #111A28, #05080E) !important;
+  border-color: rgba(157,180,208,.28) !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,.82), 0 0 36px rgba(92,120,156,.10) !important;
+}
+.aihead {
+  background: linear-gradient(180deg, rgba(35,50,70,.72), rgba(8,13,21,.92)) !important;
+  border-bottom-color: rgba(157,180,208,.18) !important;
+}
+.aiavatar {
+  background: radial-gradient(circle at 50% 38%, #26364D, #101827 72%) !important;
+  border-color: rgba(157,180,208,.38) !important;
+}
+.aix {
+  color: #E5EDF7 !important;
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.24) !important;
+}
+.aix:hover { background: #1A2637 !important; }
+.aimsgs { scrollbar-color: rgba(157,180,208,.34) transparent !important; }
+.aimsg.bot .b {
+  color: #E8EEF6 !important;
+  background: linear-gradient(145deg, #1A2637, #0B111B) !important;
+  border-color: rgba(157,180,208,.18) !important;
+}
+.aimsg.user .b {
+  color: #F8FAFD !important;
+  background: linear-gradient(135deg, #354B67, #1B2A3D) !important;
+}
+.aichip {
+  color: #DCE8F7 !important;
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.34) !important;
+}
+.aichip:hover {
+  background: #1A2637 !important;
+  border-color: rgba(175,193,214,.62) !important;
+  box-shadow: 0 0 16px rgba(92,120,156,.18) !important;
+}
+.act.link {
+  color: #DCE8F7 !important;
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.34) !important;
+}
+.act.link:hover { box-shadow: 0 0 16px rgba(92,120,156,.2) !important; }
+.aiform, .ainote {
+  background: #05080E !important;
+  border-color: rgba(157,180,208,.18) !important;
+}
+.aiform input {
+  color: #F3F6FB !important;
+  background: #080D15 !important;
+  border-color: rgba(157,180,208,.26) !important;
+}
+.aiform input:focus {
+  border-color: #7892B2 !important;
+  box-shadow: 0 0 0 3px rgba(92,120,156,.18) !important;
+}
+.aiform input::placeholder { color: rgba(220,232,247,.52) !important; }
+.aisend {
+  color: #F3F6FB !important;
+  background: linear-gradient(135deg, #354B67, #1B2A3D) !important;
+}
+.aisend:hover:not(:disabled) { box-shadow: 0 0 20px rgba(92,120,156,.24) !important; }
+.ainote { color: rgba(220,232,247,.58) !important; }
