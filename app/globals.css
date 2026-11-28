@@ -1012,3 +1012,113 @@ header.top .hero-photo { display: none !important; }
   header.top .hero-main { grid-column:1; grid-row:1; }
   header.top .tiles { grid-column:1; grid-row:2; }
 }
+
+
+/* =========================================
+   POLISHED MIDNIGHT / SLATE THEME + HERO FIX
+   ========================================= */
+:root {
+  --c1: #E8EEF6;
+  --c2: #AFC1D6;
+  --c3: #607D9F;
+  --c4: #304761;
+  --c5: #141E30;
+  --text: #F4F6FA;
+  --mute: rgba(226, 234, 244, .78);
+  --line: rgba(175, 193, 214, .22);
+}
+
+/* Make the content area feel like one visual system with the hero. */
+html, body { background: #141E30; }
+body::before {
+  background:
+    radial-gradient(850px 520px at 85% 5%, rgba(96,125,159,.22), transparent 65%),
+    radial-gradient(780px 560px at 0% 48%, rgba(48,71,97,.38), transparent 68%),
+    linear-gradient(180deg, #141E30 0%, #1B2A3D 48%, #141E30 100%);
+}
+main { background: transparent; }
+main section { position: relative; }
+main section:nth-child(even) {
+  background: linear-gradient(100deg, rgba(36,59,85,.18), rgba(20,30,48,.08));
+}
+.sh2 h2, .sh h2 { color: #F0F4F9; }
+.sh2 .eyebrow, .sh2 .eyebrow span, .sh2 .eyebrow em { color: #B8C8DA; }
+.sh2 .eyebrow .ic { color: #DCE6F1; background: rgba(96,125,159,.2); border-color: var(--line); }
+.sub, .note { color: var(--mute); }
+
+/* One consistent glass treatment for cards across all sections. */
+.g, .st, .slide, .svc, .job, .pad, .tilt {
+  background: linear-gradient(145deg, rgba(53,77,105,.48), rgba(24,37,55,.78));
+  border-color: rgba(175,193,214,.2);
+  box-shadow: inset 0 1px 0 rgba(232,238,246,.08), 0 16px 36px rgba(4,10,20,.25);
+}
+.g:hover, .g:focus-within {
+  border-color: rgba(175,193,214,.48);
+  box-shadow: inset 0 1px 0 rgba(232,238,246,.12), 0 20px 42px rgba(4,10,20,.34);
+}
+.ic, .ic.lg, .chip, .meta, .tags span {
+  color: #DCE6F1;
+  background-color: rgba(96,125,159,.2);
+  border-color: rgba(175,193,214,.2);
+}
+.mini, .eyebrow { color: #C8D6E6; }
+.btn { background: rgba(48,71,97,.82); border-color: rgba(175,193,214,.48); }
+.pill { background: #DCE6F1; color: #141E30; }
+.arr { color: #E8EEF6; background: #304761; }
+.stat b { background: linear-gradient(90deg,#F0F4F9,#AFC1D6); -webkit-background-clip:text; background-clip:text; }
+footer { background: rgba(10,18,30,.24); color: rgba(226,234,244,.68); }
+
+/* The hero text is not a card: never show a hover/focus panel around it. */
+header.top .hero-main,
+header.top .hero-main:hover,
+header.top .hero-main:focus-within {
+  transform: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+header.top .hero-main::before,
+header.top .hero-main::after { display: none !important; }
+
+/* Experience: a clear vertical career timeline with a subtle alternating tilt. */
+#experience .grid2 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+  padding: 10px 0 18px;
+  perspective: 1100px;
+}
+#experience .job {
+  width: min(100%, 960px);
+  min-height: 150px;
+  padding: 26px 32px;
+  transform: rotate(-.7deg);
+  transform-origin: 18% 50%;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+#experience .job:nth-child(even) {
+  align-self: flex-end;
+  transform: rotate(.7deg);
+  transform-origin: 82% 50%;
+}
+#experience .job:hover,
+#experience .job:focus-within {
+  transform: translateY(-4px) rotate(0deg);
+  border-color: rgba(175,193,214,.58);
+  box-shadow: 0 22px 42px rgba(4,10,20,.36), 0 0 22px rgba(96,125,159,.12);
+}
+#experience .job h3 { color: #F0F4F9; }
+#experience .job p, #experience .job .meta { color: #C7D3E1; }
+#experience .job .num { color: rgba(220,230,241,.16); }
+
+@media (max-width: 820px) {
+  #experience .grid2 { gap: 16px; }
+  #experience .job,
+  #experience .job:nth-child(even) {
+    width: 100%;
+    align-self: stretch;
+    transform: rotate(0deg);
+    padding: 22px 22px;
+  }
+}
