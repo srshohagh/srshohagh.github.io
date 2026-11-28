@@ -74,18 +74,8 @@ const SCENES = {
   // Skills and tools: keep this section clear of the animated globe/network.
   skills: { link: 0, fade: 0, speed: 0, drift: 0, solo: true, fn: () => [] },
 
-  // Education (physics): an atom with orbiting electrons
-  education: { link: 0.1, fade: 0.6, speed: 0.8, drift: 0.5, fn: (t, m, cx, cy) => {
-    const out = ring(cx, cy, m * 0.035, 6, t);
-    [0, 1, 2].forEach((k) => {
-      const rot = (k * Math.PI) / 3 + Math.PI / 6, a = m * 0.42, b = m * 0.15;
-      for (let i = 0; i < 22; i++) {
-        const th = (i / 22) * TAU + t * (0.5 + k * 0.15), x = Math.cos(th) * a, y = Math.sin(th) * b;
-        out.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
-      }
-    });
-    return out;
-  } },
+  // Education: no animated background scene.
+  education: { link: 0, fade: 0, speed: 0, drift: 0, solo: true, fn: () => [] },
 
   // Contact: no animated atom or particle scene behind the contact content.
   contact: { link: 0, fade: 0, speed: 0, drift: 0, solo: true, fn: () => [] },
