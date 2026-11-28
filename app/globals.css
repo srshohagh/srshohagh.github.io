@@ -1705,3 +1705,24 @@ main section::before {
 }
 .aisend:hover:not(:disabled) { box-shadow: 0 0 20px rgba(92,120,156,.24) !important; }
 .ainote { color: rgba(220,232,247,.58) !important; }
+
+
+/* Fix visibility: the legacy global hide rule was still suppressing
+   the envelope's pseudo-elements even though the contact slot was restored. */
+#contact .animslot::before,
+#contact .animslot::after {
+  display: block !important;
+  content: "" !important;
+}
+#contact .animslot::before {
+  position: relative !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: contact-message-float 4.2s ease-in-out infinite !important;
+}
+#contact .animslot::after {
+  position: absolute !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: contact-message-flap 4.2s ease-in-out infinite !important;
+}
