@@ -71,16 +71,8 @@ const SCENES = {
     return out;
   } },
 
-  // Skills: a light, rotating globe (kept faint so the text stays readable)
-  skills: { link: 0.2, fade: 0.4, speed: 0.6, drift: 0.4, fn: (t, m, cx, cy) => {
-    const R = m * 0.4, n = 46, out = [];
-    for (let i = 0; i < n; i++) {
-      const y = 1 - (i / (n - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963 + t * 0.35;
-      const sc = 1 / (1.6 - Math.sin(th) * rad * 0.4);
-      out.push([cx + Math.cos(th) * rad * R * sc, cy + y * R * sc]);
-    }
-    return out;
-  } },
+  // Skills and tools: keep this section clear of the animated globe/network.
+  skills: { link: 0, fade: 0, speed: 0, drift: 0, solo: true, fn: () => [] },
 
   // Education (physics): an atom with orbiting electrons
   education: { link: 0.1, fade: 0.6, speed: 0.8, drift: 0.5, fn: (t, m, cx, cy) => {
@@ -95,28 +87,8 @@ const SCENES = {
     return out;
   } },
 
-  // Contact: return to a subtle atom so the network remains a physics-inspired background.
-  contact: { link: 0.09, fade: 0.78, speed: 1.15, drift: 0.55,
-    fn: (t, m, cx, cy) => {
-      const out = [...ring(cx, cy, m * 0.035, 7, t)];
-      [0, 1, 2].forEach((k) => {
-        const rot = (k * Math.PI) / 3 + Math.PI / 6, a = m * 0.34, b = m * 0.12;
-        for (let i = 0; i < 18; i++) {
-          const th = (i / 18) * TAU + t * (0.7 + k * 0.16) * (k % 2 ? -1 : 1);
-          const px = Math.cos(th) * a, py = Math.sin(th) * b;
-          out.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
-        }
-      });
-      return out;
-    },
-    decor: (x, t, m, cx, cy) => {
-      x.save(); x.globalAlpha *= 0.48;
-      x.strokeStyle = 'rgba(157,180,208,.38)'; x.lineWidth = 1.1;
-      [0, 1, 2].forEach((k) => {
-        x.beginPath(); x.ellipse(cx, cy, m * 0.34, m * 0.12, (k * Math.PI) / 3 + Math.PI / 6, 0, TAU); x.stroke();
-      });
-      x.restore();
-    } },
+  // Contact: no animated atom or particle scene behind the contact content.
+  contact: { link: 0, fade: 0, speed: 0, drift: 0, solo: true, fn: () => [] },
 };
 const IDS = ['about', 'results', 'experience', 'services', 'creative', 'skills', 'education', 'contact'];
 
