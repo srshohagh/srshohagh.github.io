@@ -1361,3 +1361,96 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   #net { opacity: .35; }
 }
+
+
+/* =========================================
+   CLEAN MODERN FINISH — USER REQUESTED REFINEMENTS
+   ========================================= */
+
+/* Remove the three hero feature cards completely; keep the hero compact. */
+header.top .tiles { display: none !important; }
+header.top .hero {
+  grid-template-rows: auto !important;
+  min-height: 680px;
+}
+@media (max-width: 820px) {
+  header.top .hero { grid-template-rows: auto !important; min-height: 0; }
+}
+
+/* Keep the network canvas visible through a deep, transparent section treatment. */
+main, main section, main section:nth-child(even) {
+  background: transparent !important;
+}
+main section {
+  background: rgba(5, 9, 16, .64) !important;
+  border-top: 1px solid rgba(157,180,208,.22) !important;
+  border-bottom: 1px solid rgba(157,180,208,.08) !important;
+  backdrop-filter: blur(2px);
+}
+main section:nth-child(even) {
+  background: rgba(10, 16, 26, .72) !important;
+}
+main section::before {
+  background: linear-gradient(180deg, rgba(157,180,208,.035), transparent 30%, rgba(0,0,0,.12)) !important;
+}
+#net { opacity: .92 !important; }
+
+/* Results cards: deep charcoal-blue hover with a controlled cool glow. */
+#results .rs {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(18,28,43,.82), rgba(5,10,18,.94)) !important;
+  border-color: rgba(157,180,208,.19) !important;
+  transition: transform .32s ease, border-color .32s ease, box-shadow .32s ease;
+}
+#results .rs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--pointer-x,50%) var(--pointer-y,50%), rgba(70,101,143,.34), rgba(20,34,54,.72) 48%, rgba(5,10,18,.96) 100%);
+  transition: opacity .3s ease;
+}
+#results .rs:hover, #results .rs:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(157,180,208,.5) !important;
+  box-shadow: 0 24px 48px rgba(0,0,0,.52), 0 0 30px rgba(92,120,156,.22) !important;
+}
+#results .rs:hover::before, #results .rs:focus-within::before { opacity: 1; }
+#results .rs .stat b { color: #EAF1FA !important; -webkit-text-fill-color: #EAF1FA !important; background: none !important; }
+#results .rs .stat>span { color: rgba(226,234,244,.84) !important; }
+
+/* Make experience and service card indices legible without competing with headings. */
+#experience .job .num {
+  color: #B9CBE0 !important;
+  opacity: .62 !important;
+  font-size: 52px;
+  text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+#services .slide-body .num {
+  color: #C5D5E8 !important;
+  opacity: .72 !important;
+  font-size: 48px;
+  text-shadow: 0 2px 18px rgba(0,0,0,.7);
+}
+
+/* A quicker automatic service carousel; existing hover/focus pause stays active. */
+#services .slide {
+  background: linear-gradient(145deg, rgba(20,31,47,.94), rgba(6,11,19,.98)) !important;
+  border-color: rgba(157,180,208,.22) !important;
+}
+#services .slide:hover {
+  border-color: rgba(157,180,208,.52) !important;
+  box-shadow: 0 24px 50px rgba(0,0,0,.52), 0 0 26px rgba(92,120,156,.16) !important;
+}
+#services .slide-art {
+  background: radial-gradient(ellipse at 50% 45%, rgba(58,83,117,.28), rgba(5,10,18,.72)) !important;
+}
+
+/* The contact envelope illustration is intentionally removed; the atom network remains. */
+.animslot, .animslot::before, .animslot::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #net { opacity: .5 !important; }
+}
