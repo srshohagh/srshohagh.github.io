@@ -95,21 +95,27 @@ const SCENES = {
     return out;
   } },
 
-  // Contact: a smaller, glowing envelope on its own (no dots around it)
-  contact: { link: 0.095, fade: 1, speed: 1, drift: 0.6, solo: true, anchor: '[data-anim="contact"]',
+  // Contact: return to a subtle atom so the network remains a physics-inspired background.
+  contact: { link: 0.09, fade: 0.78, speed: 1.15, drift: 0.55,
     fn: (t, m, cx, cy) => {
-      const w = m * 0.5, h = m * 0.34, bob = Math.sin(t * 1.2) * m * 0.015, x0 = cx - w / 2, y0 = cy - h / 2 + bob;
-      const c = [[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], out = [];
-      for (let i = 0; i < 4; i++) out.push(...line(...c[i], ...c[(i + 1) % 4], i % 2 ? 5 : 7).slice(0, -1));
-      out.push(...line(x0, y0, cx, cy + bob, 5).slice(1), ...line(x0 + w, y0, cx, cy + bob, 5).slice(1, -1));
+      const out = [...ring(cx, cy, m * 0.035, 7, t)];
+      [0, 1, 2].forEach((k) => {
+        const rot = (k * Math.PI) / 3 + Math.PI / 6, a = m * 0.34, b = m * 0.12;
+        for (let i = 0; i < 18; i++) {
+          const th = (i / 18) * TAU + t * (0.7 + k * 0.16) * (k % 2 ? -1 : 1);
+          const px = Math.cos(th) * a, py = Math.sin(th) * b;
+          out.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
+        }
+      });
       return out;
     },
     decor: (x, t, m, cx, cy) => {
-      const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
-      x.save(); x.globalAlpha *= Math.min(1, t / 1) * (0.55 + 0.45 * pulse);
-      const g = x.createRadialGradient(cx, cy, m * 0.04, cx, cy, m * 0.42);
-      g.addColorStop(0, 'rgba(167,235,242,.30)'); g.addColorStop(0.55, 'rgba(84,172,191,.13)'); g.addColorStop(1, 'rgba(84,172,191,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(cx, cy, m * 0.42, 0, TAU); x.fill(); x.restore();
+      x.save(); x.globalAlpha *= 0.48;
+      x.strokeStyle = 'rgba(157,180,208,.38)'; x.lineWidth = 1.1;
+      [0, 1, 2].forEach((k) => {
+        x.beginPath(); x.ellipse(cx, cy, m * 0.34, m * 0.12, (k * Math.PI) / 3 + Math.PI / 6, 0, TAU); x.stroke();
+      });
+      x.restore();
     } },
 };
 const IDS = ['about', 'results', 'experience', 'services', 'creative', 'skills', 'education', 'contact'];
