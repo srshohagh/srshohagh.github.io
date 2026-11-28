@@ -130,6 +130,7 @@ export default function Home() {
               <h3>Let&rsquo;s work together</h3>
               <p>Have a project or a role in mind? Send a message and expect a prompt reply.</p>
               <p className="phone"><a href="tel:+8801875601397">+880 1875 601397</a><br /><a href="mailto:Shahedur6@gmail.com">Shahedur6@gmail.com</a></p>
+              <div className="animslot" aria-hidden="true" />
             </div>
             <ContactForm />
           </div>
