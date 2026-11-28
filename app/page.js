@@ -1,4 +1,5 @@
 import GlowEffects from '../components/GlowEffects';
+import NetworkBackground from '../components/NetworkBackground';
 import CountUp from '../components/CountUp';
 import Nav from '../components/Nav';
 import ContactForm from '../components/ContactForm';
@@ -22,6 +23,7 @@ const SH = ({ n, i, eyebrow, title, sub }) => (
 export default function Home() {
   return (
     <>
+      <NetworkBackground />
       <GlowEffects />
       <Nav />
 
