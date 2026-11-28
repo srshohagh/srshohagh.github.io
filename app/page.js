@@ -42,11 +42,6 @@ export default function Home() {
             </p>
             <a className="btn pill" href="#contact">Work with me <span className="arr"><Ico n="arrow" /></span></a>
           </div>
-          <div className="tiles">
-            <div className="g tile"><span className="ic"><Ico n="chat" /></span><div><b>Client communication</b><span>Fast replies, clear requirements</span></div></div>
-            <div className="g tile"><span className="ic"><Ico n="doc" /></span><div><b>Proposals and closing</b><span>Scope, pricing and timeline</span></div></div>
-            <div className="g tile"><span className="ic"><Ico n="flow" /></span><div><b>Automation and video</b><span>n8n workflows, content production</span></div></div>
-          </div>
         </div>
       </header>
 
@@ -107,7 +102,6 @@ export default function Home() {
         <section id="creative"><div className="wrap">
           <SH n="05" i="play" eyebrow="Creative work" title="Content and video" sub="Video, scripts and content work that started well before sales." />
           <TiltCards items={creative} />
-          <p className="note">Creative version of my resume: <a href={`${base}/resume-creative.pdf`}>resume-creative.pdf</a></p>
         </div></section>
 
         <section id="skills"><div className="wrap">
@@ -136,7 +130,6 @@ export default function Home() {
               <h3>Let&rsquo;s work together</h3>
               <p>Have a project or a role in mind? Send a message and expect a prompt reply.</p>
               <p className="phone"><a href="tel:+8801875601397">+880 1875 601397</a><br /><a href="mailto:Shahedur6@gmail.com">Shahedur6@gmail.com</a></p>
-              <div className="animslot" data-anim="contact" aria-hidden="true" />
             </div>
             <ContactForm />
           </div>
