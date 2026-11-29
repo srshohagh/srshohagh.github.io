@@ -120,10 +120,41 @@ export default function ChatWidget() {
   const [tip, setTip] = useState(false);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState('');
+  const [listening, setListening] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
   const [flow, setFlow] = useState(null);                  // { step, data }
   const [msgs, setMsgs] = useState([{ id: 0, from: 'bot', text: 'Hi! I\u2019m Shohagh\u2019s AI assistant. Ask me about his services, skills and results, or request a meeting.', chips: CHIPS }]);
-  const idRef = useRef(1), endRef = useRef(null), inputRef = useRef(null);
-  const push = useCallback((m) => setMsgs((a) => [...a, { id: idRef.current++, ...m }]), []);
+  const idRef = useRef(1), endRef = useRef(null), inputRef = useRef(null), recognitionRef = useRef(null);
+  const push = useCallback((m) => {
+    setMsgs((a) => [...a, { id: idRef.current++, ...m }]);
+    if (m.from === 'bot' && m.text && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(m.text);
+      utterance.lang = 'en-US'; utterance.rate = 0.98; utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+  }, []);
+
+  useEffect(() => {
+    setVoiceSupported(!!(window.SpeechRecognition || window.webkitSpeechRecognition));
+    return () => { if (recognitionRef.current) recognitionRef.current.stop(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); };
+  }, []);
+
+  const startVoiceCommand = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
+    if (listening && recognitionRef.current) { recognitionRef.current.stop(); setListening(false); return; }
+    const recognition = new SpeechRecognition(); recognitionRef.current = recognition;
+    recognition.lang = 'en-US'; recognition.continuous = false; recognition.interimResults = true;
+    recognition.onstart = () => setListening(true);
+    recognition.onresult = (event) => {
+      let transcript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) transcript += event.results[i][0].transcript;
+      setInput(transcript.trim());
+      if (event.results[event.results.length - 1].isFinal) { setListening(false); send(transcript.trim()); }
+    };
+    recognition.onerror = () => setListening(false); recognition.onend = () => setListening(false); recognition.start();
+  };
 
   useEffect(() => { endRef.current && endRef.current.scrollIntoView({ block: 'end' }); }, [msgs, typing, open]);
   useEffect(() => { if (open) setTimeout(() => inputRef.current && inputRef.current.focus(), 250); }, [open]);
@@ -208,7 +239,8 @@ export default function ChatWidget() {
         </div>
 
         <form className="aiform" onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={flow ? 'Type your answer...' : 'Ask a question...'} aria-label="Your message" maxLength={500} autoComplete="off" />
+          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={listening ? 'Listening...' : (flow ? 'Type your answer...' : 'Ask a question...')} aria-label="Your message" maxLength={500} autoComplete="off" />
+          {voiceSupported && <button type="button" className={"aivoice" + (listening ? " listening" : "")} onClick={startVoiceCommand} aria-label={listening ? "Stop voice command" : "Start voice command"} title="Speak to JARVIS"><Ico n="mic" /></button>}
           <button type="submit" className="aisend" aria-label="Send message" disabled={!input.trim() || typing}><Ico n="send" /></button>
         </form>
         <p className="ainote">Automated assistant. For anything urgent, message on WhatsApp.</p>
