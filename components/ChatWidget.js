@@ -164,7 +164,7 @@ export default function ChatWidget() {
   return (
     <>
       <div className="aibot">
-        {tip && !open && <button type="button" className="aitip" onClick={toggle}>Hi! Ask me about Shohagh or book a meeting</button>}
+        {tip && !open && <button type="button" className="aitip" onClick={toggle}>Hey! This is SRS. Ask me about my Boss</button>}
         <button type="button" className={`aibtn${open ? ' on' : ''}`} onClick={toggle} aria-label={open ? 'Close AI assistant' : 'Open AI assistant'} aria-expanded={open} aria-controls="aichat">
           <span className="aiglow" aria-hidden="true" />
           {open ? <Ico n="close" /> : <Orb size={58} />}
