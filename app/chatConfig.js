@@ -2,7 +2,7 @@
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const chat = {
-  assistantName: "SRS",
+  assistantName: "JARVIS",
   whatsapp: '8801875601397',
   phoneDisplay: '+880 1875 601397',
   email: 'Shahedur6@gmail.com',
