@@ -133,7 +133,22 @@ export default function ChatWidget() {
     const a = setTimeout(() => setTip(true), 4500), b = setTimeout(() => setTip(false), 13000);
     return () => { clearTimeout(a); clearTimeout(b); };
   }, []);
-  const toggle = () => { setOpen((o) => !o); setTip(false); try { sessionStorage.setItem('aibot-tip', '1'); } catch (e) {} };
+  const speakGreeting = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const greeting = new SpeechSynthesisUtterance('Hey, this is JARVIS.');
+    greeting.lang = 'en-US';
+    greeting.rate = 0.95;
+    greeting.pitch = 1;
+    window.speechSynthesis.speak(greeting);
+  };
+  const toggle = () => {
+    if (!open) speakGreeting();
+    else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setOpen((o) => !o);
+    setTip(false);
+    try { sessionStorage.setItem('aibot-tip', '1'); } catch (e) {}
+  };
 
   const reply = useCallback(async (r) => { setTyping(true); await new Promise((res) => setTimeout(res, 450 + Math.min(r.text.length * 6, 650))); setTyping(false); push({ from: 'bot', ...r }); }, [push]);
 
@@ -164,7 +179,7 @@ export default function ChatWidget() {
   return (
     <>
       <div className="aibot">
-        {tip && !open && <button type="button" className="aitip" onClick={toggle}>Hey! This is SRS. Ask me about my Boss</button>}
+        {tip && !open && <button type="button" className="aitip" onClick={toggle}>Hey! This is JARVIS. Ask me about my Boss</button>}
         <button type="button" className={`aibtn${open ? ' on' : ''}`} onClick={toggle} aria-label={open ? 'Close AI assistant' : 'Open AI assistant'} aria-expanded={open} aria-controls="aichat">
           <span className="aiglow" aria-hidden="true" />
           {open ? <Ico n="close" /> : <Orb size={58} />}
